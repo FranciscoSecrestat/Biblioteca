@@ -1,0 +1,39 @@
+@model IEnumerable<Biblioteca.Models.Libro>
+
+@{
+    ViewData["Title"] = "Listado de libros";
+}
+
+<h1>Listado de libros</h1>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nuevo libro</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Editorial</th>
+            <th>Género</th>
+            <th>Ubicación</th>
+            <th>Copias</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var libro in Model) {
+        <tr>
+            <td>@libro.Titulo</td>
+            <td>@libro.Autor?.Nombre</td>
+            <td>@libro.Editorial?.Nombre</td>
+            <td>@libro.Genero?.Nombre</td>
+            <td>@libro.Ubicacion?.Nombre</td>
+            <td>@libro.CopiasDisponibles</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@libro.Id">Editar</a>
+                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@libro.Id">Borrar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

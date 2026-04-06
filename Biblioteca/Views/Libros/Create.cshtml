@@ -1,0 +1,56 @@
+@model Biblioteca.Models.Libro
+
+@{
+    ViewData["Title"] = "Crear libro";
+}
+
+<h1>Crear libro</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input class="form-control" asp-for="Titulo" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Autor</label>
+        <select class="form-select" asp-for="AutorId">
+            <option value="">-- Seleccione --</option>
+@foreach(var a in ViewBag.Autores as IEnumerable<Biblioteca.Models.Author>) {
+            <option value="@a.Id">@a.Nombre</option>
+}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Editorial</label>
+        <select class="form-select" asp-for="EditorialId">
+            <option value="">-- Seleccione --</option>
+@foreach(var e in ViewBag.Editoriales as IEnumerable<Biblioteca.Models.Editorial>) {
+            <option value="@e.Id">@e.Nombre</option>
+}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Género</label>
+        <select class="form-select" asp-for="GeneroId">
+            <option value="">-- Seleccione --</option>
+@foreach(var g in ViewBag.Generos as IEnumerable<Biblioteca.Models.Genero>) {
+            <option value="@g.Id">@g.Nombre</option>
+}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ubicación</label>
+        <select class="form-select" asp-for="UbicacionId">
+            <option value="">-- Seleccione --</option>
+@foreach(var u in ViewBag.Ubicaciones as IEnumerable<Biblioteca.Models.Ubicacion>) {
+            <option value="@u.Id">@u.Nombre</option>
+}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Copias disponibles</label>
+        <input type="number" class="form-control" asp-for="CopiasDisponibles" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</form>
